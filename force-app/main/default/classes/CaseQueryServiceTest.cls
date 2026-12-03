@@ -33,7 +33,7 @@ private class CaseQueryServiceTest {
         Test.stopTest();
         System.assertEquals(2, results.size(), 'Expected 2 cases');
         for(Case cs : results){
-            System.assertEquals(accId,cs.AccountId,'Case should belong to test account');
+            System.assertEquals(acc.Id,cs.AccountId,'Case should belong to test account');
         }
     }
 

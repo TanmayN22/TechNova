@@ -21,28 +21,32 @@ public with sharing class CaseQueryService {
         List<Case> lowCases = new List<Case>();
         List<Case> otherCases = new List<Case>();
 
-        if(ocs.Priority != Null && priorityRank.contains(ocs.Priority)){
-            Integer rank = priorityRank.get(ocs.Priority);
-            if(rank == 1){
-                highCases.add(ocs);
-            } else if (rank == 2){
-                mediumCases.add(ocs);
-            } else if ( rank == 3){
-                lowCases.add(ocs);
-            } else {
-                otherCases.add(ocs);
-            }
-        } else {
-            Integer rank = 99;
+        if(ocs.isEmpty()){
+            return new List<Case>();
         }
-
+        for (Case c : ocs){
+            if(c.Priority != Null && priorityRank.containsKey(c.Priority)){
+                Integer rank = priorityRank.get(c.Priority);
+                if(rank == 1){
+                    highCases.add(c);
+                } else if (rank == 2){
+                    mediumCases.add(c);
+                } else if ( rank == 3){
+                    lowCases.add(c);
+                } else {
+                    otherCases.add(c);
+                }
+            } else {
+                otherCases.add(c);
+            }
+        }
+            
         List<Case> AllCases = new List<Case>();
 
         AllCases.addAll(highCases);
         AllCases.addAll(mediumCases);
         AllCases.addAll(lowCases);
         AllCases.addAll(otherCases);
-
 
         return AllCases;
     }

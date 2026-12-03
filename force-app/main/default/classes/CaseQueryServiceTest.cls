@@ -32,6 +32,9 @@ private class CaseQueryServiceTest {
         List<Case> results = CaseQueryService.getCasesByAccountId(acc.Id);
         Test.stopTest();
         System.assertEquals(2, results.size(), 'Expected 2 cases');
+        for(Case cs : results){
+            System.assertEquals(accId,cs.AccountId,'Case should belong to test account');
+        }
     }
 
     @isTest
